@@ -1,0 +1,22 @@
+queue = ["hayden","fletcher","bob","miller","john"]
+capacity = 6
+
+# enQueue
+if len(queue) < capacity:
+    input_item = input("Enter item to add to queue: ")
+    queue.append(input_item)
+else:
+    print("Queue is full, cannot add more items")
+
+# deQueue
+print("next item to be served:", queue[0])
+item = queue.pop(0)
+
+# isEmpty
+if len(queue) == 0:
+    print("Queue is empty")
+
+
+# isFull
+if len(queue) >= capacity:
+    print("Queue is full")

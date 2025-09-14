@@ -1,0 +1,28 @@
+#Imagine that you have had a stall at the Summer Fayre. At the end of the day you count
+#up the number of each 1p, 2p, 5p, 10p, 20p and 50p coins you have received.
+#Write a pseudocode algorithm to allow the user to input the number of coins of each
+#value, and to calculate and display the total takings.
+#Make use of two ways of making the program understandable given in your answer
+#to part (a).
+
+
+
+
+#why does it output the for instance 1p and the number of inputs and not the value of 1p???
+"1p"== 0.01
+"2p" == 0.02
+"5p" == 0.05
+"10p" == .1
+"20p" == .2
+"50p" == .5
+
+input1s =int(input("how many 1p coins have you gotten"))
+input2s = int(input(" how many 2ps did you get"))
+input5s = int(input("how many fives have you gotten"))
+input10s = int(input("how many tens have you gotten"))
+input20s = int(input("how many 20s have you gotten"))
+input50s = int(input("how many 50s have you gotten"))
+
+total = input1s * "1p" + input2s * "2p" + input5s * "5p" + input10s * "10p" + input20s * "20p" + input50s * "50p"
+
+print(total)

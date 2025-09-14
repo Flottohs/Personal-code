@@ -1,0 +1,51 @@
+# Open a file in write mode
+file_object = open("my_file.txt", "w") 
+
+# Write some content to the file
+file_object.write("Hello, world!\n")
+file_object.write("This is a test file.")
+
+# Close the file
+file_object.close()
+
+# Open the file in read mode
+file_object = open("my_file.txt", "r")
+
+# Read the content
+content = file_object.read()
+print(content)
+
+# Close the file
+file_object.close()
+
+# -- Using 'with' for file operations safely --
+userfile = input("What is the name of the user's file? ")
+
+try:
+    # Write to the file
+    with open(userfile, "w") as f:
+        f.write("abcdefghijkmnopqrstuvwxyz\n")
+        
+
+    # Read from the file
+    with open(userfile, "r") as f:
+        contents = f.read()
+        print(contents)
+
+        position = input("What position would you like to find the letter of? ")
+        
+        try:
+            position = int(position)
+            if 0 <= position < len(contents):
+                print(f"Character at position {position}: {contents[position]}")
+            else:
+                print("Position out of range.")
+        except ValueError:
+            print("Please enter a valid number.")
+
+except FileNotFoundError:
+    print("Invalid file name.")
+except Exception as e:
+    print(f"An error occurred: {e}")
+
+

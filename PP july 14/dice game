@@ -1,0 +1,66 @@
+import random
+
+def rules():
+    print("\nGame Rules:")
+    print("Players take turns to throw two dice.")
+    print("If a player rolls a double (e.g., two 2s), their score resets to 0 and their turn ends.")
+    print("If not a double, the sum is added to their score. They can choose to roll again or pass.")
+    print("The first player to reach a score of 50 or more wins the game.\n")
+
+def game():
+    userscore = [0, 0]
+    player_names = ["Player 1", "Player 2"]
+
+    # Loop until someone wins
+    while all(score < 50 for score in userscore):
+        for i in range(2):  # Loop through Player 1 and Player 2
+            print(f"\n{player_names[i]}'s turn:")
+            turn_score = 0
+
+            while True:
+                input("Press Enter to roll the dice...")
+                die1 = random.randint(1, 6)
+                die2 = random.randint(1, 6)
+                print(f"{player_names[i]} rolled: {die1} and {die2}")
+
+                if die1 == die2:
+                    print("Double rolled! Your total score resets to 0.")
+                    userscore[i] = 0
+                    break  # End turn
+                else:
+                    roll_total = die1 + die2
+                    turn_score += roll_total
+                    print(f"Roll total: {roll_total} | Turn score: {turn_score}")
+                    choice = input("Roll again? (y/n): ").strip().lower()
+                    if choice != 'y':
+                        userscore += turn_score
+                        break  # Player passes
+
+            print(f"{player_names[i]}'s total score: {userscore[i]}")
+
+            # Check for win immediately after a turn
+            if userscore[i] >= 50:
+                print(f"\n🎉 {player_names[i]} wins with a score of {userscore[i]}!")
+                return  # Exit game immediately
+
+def menu():
+    global Quit
+    userinput = input("\nChoose an option:\n1. View Rules\n2. Play Game\n3. Quit\n> ").strip()
+    
+    if userinput == "1":
+        rules()
+    elif userinput == "2":
+        game()
+    elif userinput == "3":
+        Quit = True
+    else:
+        print("Invalid input. Please choose 1, 2, or 3.")
+
+# Main loop
+Quit = False
+while not Quit:
+    menu()
+
+print("Thanks for playing! Game over.")
+
+
